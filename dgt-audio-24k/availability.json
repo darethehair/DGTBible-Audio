@@ -1,0 +1,14 @@
+---
+layout: null
+---
+{%- assign opus_files = site.static_files | where: 'extname', '.opus' -%}
+{"version":1,"files":[
+{%- assign separator = '' -%}
+{%- for file in opus_files -%}
+  {%- assign parts = file.path | split: '/' -%}
+  {%- if parts[1] == 'dgt-audio-24k' and parts.size == 6 -%}
+    {{- separator -}}{{- file.path | remove_first: '/dgt-audio-24k/' | jsonify -}}
+    {%- assign separator = ',' -%}
+  {%- endif -%}
+{%- endfor -%}
+]}
