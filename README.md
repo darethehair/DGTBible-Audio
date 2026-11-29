@@ -72,6 +72,15 @@ A package can contain a single verse, a book, or a complete narrator library. Yo
 
 Start with one or two verses and import the ZIP under **Offline audio → Personal narrators**. Reuse the same narrator ID to add more verses to that library.
 
+## Licensing
+
+- **Original repository code**, including the standalone DGT PocketTTS generator and packaging tools, is available under the [MIT License](LICENSE).
+- **Original project documentation** is available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). Credit **DGTBible contributors** and link to this repository when reusing it.
+- **Darren’s finished New Testament recordings**, including the narrator ZIP, may be streamed, downloaded, imported into DGTBible, and kept for personal, noncommercial listening. This permission covers those uses. Redistribution, commercial use, adaptation, and voice cloning require separate permission where applicable.
+- **Paul, Anna, and Greek transliteration recordings** are available through the app. This repository has not assigned those recordings a general redistribution or adaptation license.
+- **Voice and source credits** appear under their own terms. The recordings were generated with [Kyutai’s Pocket TTS](https://github.com/kyutai-labs/pocket-tts). Kyutai identifies Paul and Anna as VCTK speakers p259 and p228, respectively. [Kyutai’s voice mapping](https://github.com/kyutai-labs/pocket-tts/blob/main/pocket_tts/utils/utils.py) · [University of Edinburgh CSTR VCTK Corpus](https://datashare.ed.ac.uk/handle/10283/3443)
+- **Scripture and source data** are credited in the [main DGTBible license section](https://github.com/darethehair/DGTBible#licensing).
+
 ## Hosted audio maintenance
 
 Publish 24 kbps Opus recordings under `dgt-audio-24k/slot-NN/Book/CCC/VVV.opus`. Use the canonical English book name and three digits for the chapter and verse. The slots are 01 English male, 02 English female, 03 Darren, and 04 experimental Greek transliteration.
