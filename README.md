@@ -12,7 +12,23 @@ See [Releases](https://github.com/darethehair/DGTBible-Audio/releases) for publi
 
 ## Generate verse recordings with Pocket TTS
 
-Install the [DGT PocketTTS generator](tools/dgt-pocket-1.4.2/README.txt) and extract the reviewed NT data from the [DGTBible baseline release](https://github.com/darethehair/DGTBible/releases/tag/v0.93-reviewed-nt). Set `DGT_SOURCE` to the extracted directory containing `data/`. From the [generator directory](tools/dgt-pocket-1.4.2/) with its Python environment active, start with a preset voice:
+Install the [DGT PocketTTS generator](tools/dgt-pocket-1.4.2/README.txt).
+
+### Extract the reviewed NT data
+
+Download [DGTBible-v0.93-reviewed-nt-data.zip](https://github.com/darethehair/DGTBible/releases/download/v0.93-reviewed-nt/DGTBible-v0.93-reviewed-nt-data.zip). The commands below assume you saved it in `~/Downloads` on Linux. Adjust the archive path if needed.
+
+```bash
+export DGT_SOURCE="$HOME/dgtbible-nt-source"
+mkdir -p "$DGT_SOURCE"
+unzip "$HOME/Downloads/DGTBible-v0.93-reviewed-nt-data.zip" -d "$DGT_SOURCE"
+ls "$DGT_SOURCE/data/books.json"
+(cd "$DGT_SOURCE" && sha256sum -c baseline/v0.93-reviewed-nt.sha256)
+```
+
+`DGT_SOURCE` points to the directory **containing** `data/`. Reuse it as `--source "$DGT_SOURCE"` in generation and packaging commands. Run the `export` line again in each new terminal.
+
+From the [generator directory](tools/dgt-pocket-1.4.2/) with its Python environment active, start with a preset voice:
 
 ```bash
 python dgt_pocket.py --source "$DGT_SOURCE" --output ./my-audio \
