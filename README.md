@@ -10,23 +10,6 @@ In DGTBible v0.102 or newer, open **Offline audio → Personal narrators**, then
 
 See [Releases](https://github.com/darethehair/DGTBible-Audio/releases) for published ZIPs and the [narrator package format](https://github.com/darethehair/DGTBible/blob/main/docs/narrator-package-v1.md) for compatibility details. Maintainers can run the **Publish optional narrator ZIP** workflow for any hosted slot. Release assets are published separately from the streaming library.
 
-## Record a verse with Pocket TTS
-
-Install [Kyutai’s Pocket TTS](https://github.com/kyutai-labs/pocket-tts#installation) and FFmpeg with the libopus encoder. Use a separate working directory. Copy the exact text from the DGTBible layer you want to narrate. Generate one clip per verse and listen to each sample before recording a larger selection.
-
-For a first sample, this uses Pocket TTS’s Paul voice and the DGT English text of John 1:1:
-
-```bash
-mkdir -p narrator/John/001
-pocket-tts generate --voice paul \
-  --text "In the beginning was the Word, and the Word was with God, and the Word was God." \
-  --output-path john-1-1.wav
-ffmpeg -i john-1-1.wav -ac 1 -c:a libopus -b:a 24k -vbr constrained \
-  narrator/John/001/001.opus
-```
-
-If another recorder or TTS app gives you WAV files, start with the FFmpeg step. Keep each verse in its own file with the corresponding book, chapter, and verse path. Then follow the ZIP instructions below.
-
 ## Make your own narrator ZIP
 
 A package can contain a single verse, a book, or a complete narrator library. You can make and import one locally without a GitHub account or an upload.
