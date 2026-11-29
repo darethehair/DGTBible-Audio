@@ -1,0 +1,37 @@
+name: Publish optional narrator ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/narrator-packages.yml']
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Hosted narrator slot
+        type: choice
+        options: ['01', '02', '03', '04']
+        default: '03'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLOT: ${{ inputs.slot || '03' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: darethehair/DGTBible
+          ref: 7723bf87e91e57c21dc1c35e2963772a36e9b913
+          path: reviewed-source
+          persist-credentials: false
+      - name: Build and verify narrator package
+        run: python3 scripts/package-narrator.py --source reviewed-source --slot "$SLOT" --output "$RUNNER_TEMP/packages"
+      - name: Publish verified ZIP and checksum
+        run: |
+          tag="narrator-$SLOT-${GITHUB_SHA:0:12}"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then tag=darren-nt-v1; fi
+          gh release create "$tag" "$RUNNER_TEMP"/packages/* --target "$GITHUB_SHA" \
+            --title "Optional DGTBible narrator ZIP, slot $SLOT" \
+            --notes "Import the ZIP in DGTBible → Offline audio → Personal narrators. The SHA-256 file verifies the download."

@@ -2,7 +2,15 @@
 
 This repository hosts prerecorded verse narration for [DGTBible](https://darethehair.github.io/DGTBible/).
 
-Publish 24 kbps Opus recordings under `dgt-audio-24k/slot-NN/Book/CCC/VVV.opus`. Use the canonical English book name and three digits for the chapter and verse. The slots are 01 English male, 02 English female, 03 custom voice, and 04 original Greek.
+## Optional narrator ZIP downloads
+
+**[Download Darren’s complete NT narrator ZIP](https://github.com/darethehair/DGTBible-Audio/releases/download/darren-nt-v1/darren-nt.zip)** · [SHA-256 checksum](https://github.com/darethehair/DGTBible-Audio/releases/download/darren-nt-v1/darren-nt.zip.sha256)
+
+In DGTBible v0.102 or newer, open **Offline audio → Personal narrators**, then select the ZIP under **Import narrator ZIP**. Importing the package saves a local copy in that browser. Darren remains available for ordinary playback in hosted slot 03.
+
+See [Releases](https://github.com/darethehair/DGTBible-Audio/releases) for published ZIPs and the [narrator package format](https://github.com/darethehair/DGTBible/blob/main/docs/narrator-package-v1.md) for compatibility details. Maintainers can run the **Publish optional narrator ZIP** workflow for any hosted slot. Release assets are published separately from the streaming library.
+
+Publish 24 kbps Opus recordings under `dgt-audio-24k/slot-NN/Book/CCC/VVV.opus`. Use the canonical English book name and three digits for the chapter and verse. The slots are 01 English male, 02 English female, 03 Darren, and 04 experimental Greek transliteration.
 
 GitHub Pages builds [availability.json](https://darethehair.github.io/DGTBible-Audio/dgt-audio-24k/availability.json) from the `.opus` files in the deployment. Keep branch-based Pages with Jekyll enabled so pushes that add or remove recordings update the manifest in the same deployment. DGTBible refreshes the small inventory independently of its own deployment. The schema is `{"version":1,"files":["slot-02/John/001/001.opus"]}` with paths relative to the audio base URL.
 
