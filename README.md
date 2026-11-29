@@ -1,6 +1,8 @@
 # DGTBible-Audio
 
-This repository hosts prerecorded verse narration for [DGTBible](https://darethehair.github.io/DGTBible/).
+This repository hosts prerecorded verse narration for DGTBible.
+
+[Main DGTBible GitHub repository](https://github.com/darethehair/DGTBible) · [Open the DGTBible PWA](https://darethehair.github.io/DGTBible/)
 
 ## Optional narrator ZIP downloads
 
