@@ -10,6 +10,41 @@ In DGTBible v0.102 or newer, open **Offline audio → Personal narrators**, then
 
 See [Releases](https://github.com/darethehair/DGTBible-Audio/releases) for published ZIPs and the [narrator package format](https://github.com/darethehair/DGTBible/blob/main/docs/narrator-package-v1.md) for compatibility details. Maintainers can run the **Publish optional narrator ZIP** workflow for any hosted slot. Release assets are published separately from the streaming library.
 
+## Generate verse recordings with Pocket TTS
+
+Install the [DGT PocketTTS generator](tools/dgt-pocket-1.4.2/README.txt) and extract the reviewed NT data from the [DGTBible baseline release](https://github.com/darethehair/DGTBible/releases/tag/v0.93-reviewed-nt). Set `DGT_SOURCE` to the extracted directory containing `data/`. From the [generator directory](tools/dgt-pocket-1.4.2/) with its Python environment active, start with a preset voice:
+
+```bash
+python dgt_pocket.py --source "$DGT_SOURCE" --output ./my-audio \
+  generate 'John 1:1' --slot 01 --voice paul --bitrate 24
+```
+
+The generator writes `my-audio/slot-01/John/001/001.opus` directly, using FFmpeg internally. Run `python dgt_pocket.py voices` for preset names. The public preset weights are available without signing in to Hugging Face.
+
+For a cloned voice, use a WAV sample you have permission to clone. Accept Kyutai’s model terms and authenticate with a Hugging Face read token to access the cloning-enabled weights. The WAV is the voice prompt. The generated verse is still Opus. [Kyutai model access](https://huggingface.co/kyutai/pocket-tts)
+
+```bash
+python dgt_pocket.py --source "$DGT_SOURCE" --output ./my-audio \
+  generate 'John 1:1' --slot 03 --voice ./my-voice.wav \
+  --model english_2026-10 --bitrate 24
+```
+
+You can also pass a Pocket TTS `.safetensors` voice export with the model it was created for. Add `--dry-run` to check the selected Scripture and text without generating audio.
+
+### Choose a Scripture range
+
+| Selection | Records |
+| --- | --- |
+| `'John 1:1'` | One verse |
+| `'John 1:1-10'` | One verse range |
+| `'John 1'` | One chapter |
+| `'John 1-3'` | Multiple chapters |
+| `'John'` | One book |
+| `'John 1:1-10, Romans 1:5'` | Multiple selections |
+| `'NT'` | The whole New Testament |
+
+The same selection syntax works with `package`. If another tool produces WAV recordings, encode each verse to Ogg Opus before packaging. [Pocket TTS project and CLI guide](https://github.com/kyutai-labs/pocket-tts)
+
 ## Make your own narrator ZIP
 
 A package can contain a single verse, a book, or a complete narrator library. You can make and import one locally without a GitHub account or an upload.
