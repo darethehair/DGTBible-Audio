@@ -10,6 +10,17 @@ In DGTBible v0.102 or newer, open **Offline audio → Personal narrators**, then
 
 See [Releases](https://github.com/darethehair/DGTBible-Audio/releases) for published ZIPs and the [narrator package format](https://github.com/darethehair/DGTBible/blob/main/docs/narrator-package-v1.md) for compatibility details. Maintainers can run the **Publish optional narrator ZIP** workflow for any hosted slot. Release assets are published separately from the streaming library.
 
+## Make your own narrator ZIP
+
+A package can contain a single verse, a book, or a complete narrator library. You can make and import one locally without a GitHub account or an upload.
+
+- **If you already use the DGT PocketTTS generator (v1.4.2 or newer):** use its `package` command to bundle existing verified recordings. See the [generator export example](https://github.com/darethehair/DGTBible/blob/main/docs/narrator-package-v1.md#generator-export) for the command and options.
+- **If you make recordings with another tool:** create an Ogg Opus file per verse, with paths like `John/001/001.opus`. Add a `manifest.json` at the ZIP root with a unique `personal-` narrator ID, display name, corpus version, text layer, and the SHA-256 checksums of each recording and its exact DGT source verse. The [package format](https://github.com/darethehair/DGTBible/blob/main/docs/narrator-package-v1.md) has a manifest example and checksum rules.
+
+Start with one or two verses and import the ZIP under **Offline audio → Personal narrators**. Reuse the same narrator ID to add more verses to that library.
+
+## Hosted audio maintenance
+
 Publish 24 kbps Opus recordings under `dgt-audio-24k/slot-NN/Book/CCC/VVV.opus`. Use the canonical English book name and three digits for the chapter and verse. The slots are 01 English male, 02 English female, 03 Darren, and 04 experimental Greek transliteration.
 
 GitHub Pages builds [availability.json](https://darethehair.github.io/DGTBible-Audio/dgt-audio-24k/availability.json) from the `.opus` files in the deployment. Keep branch-based Pages with Jekyll enabled so pushes that add or remove recordings update the manifest in the same deployment. DGTBible refreshes the small inventory independently of its own deployment. The schema is `{"version":1,"files":["slot-02/John/001/001.opus"]}` with paths relative to the audio base URL.
